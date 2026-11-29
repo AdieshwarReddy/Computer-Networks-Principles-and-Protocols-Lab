@@ -1,0 +1,348 @@
+// Experiment 7
+// Congestion Control Using
+// Leaky Bucket Algorithm
+
+#include <iostream>
+#include <iomanip>
+#include <algorithm>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+// Display table heading
+void displayHeader() {
+
+    cout << left
+         << setw(10) << "Time"
+         << setw(12) << "Incoming"
+         << setw(12) << "Accepted"
+         << setw(12) << "Dropped"
+         << setw(12) << "Sent"
+         << setw(12) << "Remaining"
+         << endl;
+
+    cout << string(70, '-') << endl;
+}
+
+// Display interval statistics
+void displayRow(
+    long long time,
+    long long incoming,
+    long long accepted,
+    long long dropped,
+    long long sent,
+    long long remaining
+) {
+
+    cout << left
+         << setw(10) << time
+         << setw(12) << incoming
+         << setw(12) << accepted
+         << setw(12) << dropped
+         << setw(12) << sent
+         << setw(12) << remaining
+         << endl;
+}
+
+// Leaky Bucket Algorithm
+void leakyBucket(
+    long long capacity,
+    long long outputRate,
+    const vector<long long>& traffic
+) {
+
+    long long bucket = 0;
+
+    long long totalIncoming = 0;
+
+    long long totalAccepted = 0;
+
+    long long totalDropped = 0;
+
+    long long totalSent = 0;
+
+    long long time = 0;
+
+    cout << "\n====================================\n";
+
+    cout << "       LEAKY BUCKET ALGORITHM\n";
+
+    cout << "====================================\n";
+
+    cout << "Bucket Capacity: "
+         << capacity << endl;
+
+    cout << "Output Rate: "
+         << outputRate
+         << " units per interval\n";
+
+    cout << "\nTraffic Processing:\n\n";
+
+    displayHeader();
+
+    // Process incoming traffic
+    for (long long incoming : traffic) {
+
+        time++;
+
+        totalIncoming += incoming;
+
+        // Calculate available space
+        long long available =
+            capacity - bucket;
+
+        // Accept traffic within capacity
+        long long accepted =
+            min(incoming, available);
+
+        // Drop excess incoming traffic
+        long long dropped =
+            incoming - accepted;
+
+        bucket += accepted;
+
+        totalAccepted += accepted;
+
+        totalDropped += dropped;
+
+        // Transmit at the controlled rate
+        long long sent =
+            min(bucket, outputRate);
+
+        bucket -= sent;
+
+        totalSent += sent;
+
+        displayRow(
+            time,
+            incoming,
+            accepted,
+            dropped,
+            sent,
+            bucket
+        );
+    }
+
+    // Drain remaining buffered data
+    while (bucket > 0) {
+
+        time++;
+
+        long long sent =
+            min(bucket, outputRate);
+
+        bucket -= sent;
+
+        totalSent += sent;
+
+        displayRow(
+            time,
+            0,
+            0,
+            0,
+            sent,
+            bucket
+        );
+    }
+
+    // Calculate percentages
+    double dropPercentage = 0.0;
+
+    double successPercentage = 0.0;
+
+    if (totalIncoming > 0) {
+
+        dropPercentage =
+            100.0 * totalDropped /
+            totalIncoming;
+
+        successPercentage =
+            100.0 * totalSent /
+            totalIncoming;
+    }
+
+    // Display final statistics
+    cout << "\n====================================\n";
+
+    cout << "       TRANSMISSION SUMMARY\n";
+
+    cout << "====================================\n";
+
+    cout << "Total Incoming Data: "
+         << totalIncoming << endl;
+
+    cout << "Total Accepted Data: "
+         << totalAccepted << endl;
+
+    cout << "Total Dropped Data: "
+         << totalDropped << endl;
+
+    cout << "Total Transmitted Data: "
+         << totalSent << endl;
+
+    cout << "Final Bucket Occupancy: "
+         << bucket << endl;
+
+    cout << "Total Time Intervals: "
+         << time << endl;
+
+    if (totalIncoming > 0) {
+
+        cout << fixed << setprecision(2);
+
+        cout << "Data Drop Percentage: "
+             << dropPercentage
+             << "%\n";
+
+        cout << "Successful Transmission: "
+             << successPercentage
+             << "%\n";
+
+    } else {
+
+        cout << "Data Drop Percentage: N/A\n";
+
+        cout << "Successful Transmission: N/A\n";
+    }
+
+    if (
+        totalIncoming ==
+        totalDropped + totalSent + bucket
+    ) {
+
+        cout << "Data Accounting: Verified\n";
+
+    } else {
+
+        cout << "Data Accounting: Failed\n";
+    }
+
+    cout << "====================================\n";
+}
+
+int main() {
+
+    long long capacity;
+
+    long long outputRate;
+
+    int intervals;
+
+    cout << "Enter bucket capacity: ";
+
+    if (!(cin >> capacity) ||
+        capacity <= 0 ||
+        capacity > 10000) {
+
+        cout << "Invalid bucket capacity.\n";
+
+        return 1;
+    }
+
+    cout << "Enter output rate: ";
+
+    if (!(cin >> outputRate) ||
+        outputRate <= 0 ||
+        outputRate > 10000) {
+
+        cout << "Invalid output rate.\n";
+
+        return 1;
+    }
+
+    cout << "Enter number of traffic intervals: ";
+
+    if (!(cin >> intervals) ||
+        intervals <= 0 ||
+        intervals > 10000) {
+
+        cout << "Invalid number of intervals.\n";
+
+        return 1;
+    }
+
+    vector<long long> traffic(intervals);
+
+    cout << "\nEnter incoming data for each interval:\n";
+
+    for (int i = 0; i < intervals; i++) {
+
+        cout << "Interval "
+             << i + 1
+             << ": ";
+
+        if (!(cin >> traffic[i]) ||
+            traffic[i] < 0 ||
+            traffic[i] > 1000000000LL) {
+
+            cout << "Invalid incoming data.\n";
+
+            return 1;
+        }
+    }
+
+    leakyBucket(
+        capacity,
+        outputRate,
+        traffic
+    );
+
+    return 0;
+}
+
+
+
+Sample input
+10
+4
+5
+6
+8
+3
+12
+2
+
+
+5. Expected output
+Enter bucket capacity: 10
+Enter output rate: 4
+Enter number of traffic intervals: 5
+
+Enter incoming data for each interval:
+Interval 1: 6
+Interval 2: 8
+Interval 3: 3
+Interval 4: 12
+Interval 5: 2
+
+====================================
+       LEAKY BUCKET ALGORITHM
+====================================
+Bucket Capacity: 10
+Output Rate: 4 units per interval
+
+Traffic Processing:
+
+Time      Incoming    Accepted    Dropped     Sent        Remaining
+----------------------------------------------------------------------
+1         6           6           0           4           2
+2         8           8           0           4           6
+3         3           3           0           4           5
+4         12          5           7           4           6
+5         2           2           0           4           4
+6         0           0           0           4           0
+
+====================================
+       TRANSMISSION SUMMARY
+====================================
+Total Incoming Data: 31
+Total Accepted Data: 24
+Total Dropped Data: 7
+Total Transmitted Data: 24
+Final Bucket Occupancy: 0
+Total Time Intervals: 6
+Data Drop Percentage: 22.58%
+Successful Transmission: 77.42%
+Data Accounting: Verified
+====================================
