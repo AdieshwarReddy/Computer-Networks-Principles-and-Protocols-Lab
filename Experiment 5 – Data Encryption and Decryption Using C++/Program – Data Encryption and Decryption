@@ -1,0 +1,330 @@
+// Experiment 5
+// Data Encryption and Decryption
+// Using Caesar Cipher
+
+#include <iostream>
+#include <string>
+#include <limits>
+
+using namespace std;
+
+// Normalize the key to the range 0-25
+int normalizeKey(long long key) {
+
+    return static_cast<int>(
+        ((key % 26) + 26) % 26
+    );
+}
+
+// Encrypt plaintext using Caesar Cipher
+string encrypt(
+    const string& plaintext,
+    long long key
+) {
+
+    int shift = normalizeKey(key);
+
+    string ciphertext;
+
+    ciphertext.reserve(plaintext.length());
+
+    for (char ch : plaintext) {
+
+        // Encrypt uppercase letters
+        if (ch >= 'A' && ch <= 'Z') {
+
+            ciphertext += static_cast<char>(
+                'A' + (ch - 'A' + shift) % 26
+            );
+        }
+
+        // Encrypt lowercase letters
+        else if (ch >= 'a' && ch <= 'z') {
+
+            ciphertext += static_cast<char>(
+                'a' + (ch - 'a' + shift) % 26
+            );
+        }
+
+        // Preserve spaces, numbers and symbols
+        else {
+
+            ciphertext += ch;
+        }
+    }
+
+    return ciphertext;
+}
+
+// Decrypt ciphertext using Caesar Cipher
+string decrypt(
+    const string& ciphertext,
+    long long key
+) {
+
+    int shift = normalizeKey(key);
+
+    string plaintext;
+
+    plaintext.reserve(ciphertext.length());
+
+    for (char ch : ciphertext) {
+
+        // Decrypt uppercase letters
+        if (ch >= 'A' && ch <= 'Z') {
+
+            plaintext += static_cast<char>(
+                'A' +
+                (ch - 'A' - shift + 26) % 26
+            );
+        }
+
+        // Decrypt lowercase letters
+        else if (ch >= 'a' && ch <= 'z') {
+
+            plaintext += static_cast<char>(
+                'a' +
+                (ch - 'a' - shift + 26) % 26
+            );
+        }
+
+        // Preserve spaces, numbers and symbols
+        else {
+
+            plaintext += ch;
+        }
+    }
+
+    return plaintext;
+}
+
+// Display the menu
+void displayMenu() {
+
+    cout << "\n================================\n";
+
+    cout << " DATA ENCRYPTION AND DECRYPTION\n";
+
+    cout << "       CAESAR CIPHER\n";
+
+    cout << "================================\n";
+
+    cout << "1. Encrypt Message\n";
+
+    cout << "2. Decrypt Message\n";
+
+    cout << "3. Encrypt and Decrypt Message\n";
+
+    cout << "4. Exit\n";
+
+    cout << "================================\n";
+
+    cout << "Enter your choice: ";
+}
+
+int main() {
+
+    int choice;
+
+    long long key;
+
+    string message;
+
+    while (true) {
+
+        displayMenu();
+
+        if (!(cin >> choice)) {
+
+            if (cin.eof()) {
+
+                break;
+            }
+
+            cout << "Invalid input. Enter a number.\n";
+
+            cin.clear();
+
+            cin.ignore(
+                numeric_limits<streamsize>::max(),
+                '\n'
+            );
+
+            continue;
+        }
+
+        cin.ignore(
+            numeric_limits<streamsize>::max(),
+            '\n'
+        );
+
+        if (choice == 4) {
+
+            cout << "\nExiting program.\n";
+
+            break;
+        }
+
+        if (choice < 1 || choice > 3) {
+
+            cout << "\nInvalid choice.\n";
+
+            continue;
+        }
+
+        if (choice == 2) {
+
+            cout << "Enter ciphertext: ";
+
+        } else {
+
+            cout << "Enter plaintext: ";
+        }
+
+        if (!getline(cin, message)) {
+
+            break;
+        }
+
+        cout << "Enter shift key: ";
+
+        if (!(cin >> key)) {
+
+            if (cin.eof()) {
+
+                break;
+            }
+
+            cout << "Invalid key.\n";
+
+            cin.clear();
+
+            cin.ignore(
+                numeric_limits<streamsize>::max(),
+                '\n'
+            );
+
+            continue;
+        }
+
+        cin.ignore(
+            numeric_limits<streamsize>::max(),
+            '\n'
+        );
+
+        cout << "Normalized Key: "
+             << normalizeKey(key)
+             << endl;
+
+        switch (choice) {
+
+            case 1: {
+
+                string ciphertext =
+                    encrypt(message, key);
+
+                cout << "\nEncryption Result:\n";
+
+                cout << "Original Message: "
+                     << message << endl;
+
+                cout << "Encrypted Message: "
+                     << ciphertext << endl;
+
+                break;
+            }
+
+            case 2: {
+
+                string plaintext =
+                    decrypt(message, key);
+
+                cout << "\nDecryption Result:\n";
+
+                cout << "Encrypted Message: "
+                     << message << endl;
+
+                cout << "Decrypted Message: "
+                     << plaintext << endl;
+
+                break;
+            }
+
+            case 3: {
+
+                string ciphertext =
+                    encrypt(message, key);
+
+                string recoveredMessage =
+                    decrypt(ciphertext, key);
+
+                cout << "\nEncryption and Decryption Result:\n";
+
+                cout << "Original Message: "
+                     << message << endl;
+
+                cout << "Encrypted Message: "
+                     << ciphertext << endl;
+
+                cout << "Decrypted Message: "
+                     << recoveredMessage << endl;
+
+                if (message == recoveredMessage) {
+
+                    cout << "Verification: Successful\n";
+
+                } else {
+
+                    cout << "Verification: Failed\n";
+                }
+
+                break;
+            }
+        }
+    }
+
+    return 0;
+}
+
+
+
+Sample input
+3
+Hello World
+3
+4
+
+
+5. Expected output
+================================
+ DATA ENCRYPTION AND DECRYPTION
+       CAESAR CIPHER
+================================
+1. Encrypt Message
+2. Decrypt Message
+3. Encrypt and Decrypt Message
+4. Exit
+================================
+Enter your choice: 3
+Enter plaintext: Hello World
+Enter shift key: 3
+Normalized Key: 3
+
+Encryption and Decryption Result:
+Original Message: Hello World
+Encrypted Message: Khoor Zruog
+Decrypted Message: Hello World
+Verification: Successful
+
+================================
+ DATA ENCRYPTION AND DECRYPTION
+       CAESAR CIPHER
+================================
+1. Encrypt Message
+2. Decrypt Message
+3. Encrypt and Decrypt Message
+4. Exit
+================================
+Enter your choice: 4
+
+Exiting program.
