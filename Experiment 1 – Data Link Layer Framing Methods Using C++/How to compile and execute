@@ -1,0 +1,27 @@
+Open your terminal inside the repository.
+cd 01_Data_Link_Layer_Framing
+
+
+Program 1(A): Character Count
+g++ -std=c++17 CharacterCount.cpp -o CharacterCount
+./CharacterCount
+
+
+Program 1(B): Character Stuffing
+g++ -std=c++17 CharacterStuffing.cpp -o CharacterStuffing
+./CharacterStuffing
+
+
+Program 1(C): Bit Stuffing
+g++ -std=c++17 BitStuffing.cpp -o BitStuffing
+./BitStuffing
+
+
+For Windows PowerShell, execute the programs using:
+.\CharacterCount.exe
+.\CharacterStuffing.exe
+.\BitStuffing.exe
+
+
+
+
