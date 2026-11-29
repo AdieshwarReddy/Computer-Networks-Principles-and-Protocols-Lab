@@ -1,0 +1,241 @@
+## Experiment 3: Dijkstra's Algorithm
+
+**Q1. What is routing?**
+
+Ans: Routing is the process of determining paths for forwarding packets from a source to a destination through a network.
+
+**Q2. What is a routing algorithm?**
+
+Ans: An algorithm used to determine suitable paths between network nodes.
+
+**Q3. What is Dijkstra's algorithm?**
+
+Ans: A greedy algorithm that calculates shortest paths from a single source to all reachable vertices in a graph with nonnegative edge weights.
+
+**Q4. Who developed Dijkstra's algorithm?**
+
+Ans: Edsger W. Dijkstra.
+
+**Q5. Which algorithmic approach does Dijkstra use?**
+
+Ans: The greedy approach.
+
+**Q6. What is a greedy algorithm?**
+
+Ans: An algorithm that makes a locally optimal choice at each step to obtain a solution.
+
+**Q7. What is a graph?**
+
+Ans: A collection of vertices and edges representing relationships or connections.
+
+**Q8. What does a vertex represent in a network graph?**
+
+Ans: A network node, such as a router.
+
+**Q9. What does an edge represent?**
+
+Ans: A communication link between network nodes.
+
+**Q10. What is a weighted graph?**
+
+Ans: A graph in which edges have associated numerical costs or weights.
+
+**Q11. What is an adjacency matrix?**
+
+Ans: A two-dimensional matrix representing connections between vertices.
+
+**Q12. What is an adjacency list?**
+
+Ans: A graph representation that stores the neighboring vertices of each vertex.
+
+**Q13. What is the difference between directed and undirected graphs?**
+
+Ans: Directed graphs have edges with specified directions, while undirected graphs have bidirectional edges.
+
+**Q14. What is a shortest path?**
+
+Ans: A path with the minimum total cost between two vertices.
+
+**Q15. What is a routing metric?**
+
+Ans: A value used to evaluate and compare possible network routes.
+
+**Q16. Give examples of routing metrics.**
+
+Ans: Hop count, bandwidth, delay, reliability and link cost.
+
+**Q17. What is hop count?**
+
+Ans: The number of forwarding hops along a network path.
+
+**Q18. What is static routing?**
+
+Ans: Routing in which routes are manually configured.
+
+**Q19. What is dynamic routing?**
+
+Ans: Routing in which routes are automatically calculated and updated.
+
+**Q20. What is link state routing?**
+
+Ans: A routing approach in which routers obtain topology information and calculate shortest paths.
+
+**Q21. Which algorithm is commonly used in link state routing?**
+
+Ans: Dijkstra's shortest path algorithm.
+
+**Q22. What is OSPF?**
+
+Ans: Open Shortest Path First, a link state routing protocol.
+
+**Q23. Which algorithm does OSPF use?**
+
+Ans: Dijkstra's shortest path first algorithm.
+
+**Q24. What is IS-IS?**
+
+Ans: Intermediate System to Intermediate System, a link state routing protocol.
+
+**Q25. What is the initial distance of the source vertex?**
+
+Ans: Zero.
+
+**Q26. What is the initial distance of other vertices?**
+
+Ans: Infinity.
+
+**Q27. What is the purpose of the distance array?**
+
+Ans: To store the currently known minimum distance from the source to each vertex.
+
+**Q28. What is the purpose of the visited array?**
+
+Ans: To identify vertices whose shortest distances have been finalized.
+
+**Q29. What is the purpose of the parent array?**
+
+Ans: To store predecessor information for reconstructing shortest paths.
+
+**Q30. What is edge relaxation?**
+
+Ans: Updating a vertex's tentative distance when a shorter path is discovered.
+
+**Q31. What is the relaxation condition?**
+
+Ans: distance[u] + weight[u][v] < distance[v].
+
+**Q32. Which vertex is selected during each iteration?**
+
+Ans: The unvisited vertex with the smallest known distance from the source.
+
+**Q33. Why does Dijkstra require nonnegative edge weights?**
+
+Ans: Negative edges can invalidate distances that have already been finalized.
+
+**Q34. Can Dijkstra handle zero-cost edges?**
+
+Ans: Yes.
+
+**Q35. Can Dijkstra handle negative edge weights?**
+
+Ans: Standard Dijkstra's algorithm does not guarantee correct results for negative edge weights.
+
+**Q36. Which algorithm supports negative edge weights?**
+
+Ans: Bellman-Ford, provided no reachable negative cycle prevents a finite shortest path.
+
+**Q37. What is a negative-weight cycle?**
+
+Ans: A cycle whose total edge weight is negative.
+
+**Q38. What happens when a destination is unreachable?**
+
+Ans: Its shortest distance remains infinity.
+
+**Q39. What is a routing table?**
+
+Ans: A data structure containing information used to forward packets toward destinations.
+
+**Q40. What information is displayed in this routing table?**
+
+Ans: Destination, next hop, minimum cost and shortest path.
+
+**Q41. What is a next hop?**
+
+Ans: The next network node to which a packet should be forwarded.
+
+**Q42. How is the next hop determined in this program?**
+
+Ans: By reconstructing the shortest path and selecting the first node after the source.
+
+**Q43. How is a shortest path reconstructed?**
+
+Ans: By following parent pointers from the destination to the source and reversing the resulting sequence.
+
+**Q44. Can multiple shortest paths exist?**
+
+Ans: Yes. Different paths may have the same minimum total cost.
+
+**Q45. How does this program resolve equal tentative distances?**
+
+Ans: It selects the lower-indexed unvisited vertex first.
+
+**Q46. What is the time complexity of matrix-based Dijkstra?**
+
+Ans: O(V^2).
+
+**Q47. What is the auxiliary space complexity?**
+
+Ans: O(V), excluding graph storage.
+
+**Q48. What is the space complexity of an adjacency matrix?**
+
+Ans: O(V^2).
+
+**Q49. How can Dijkstra's algorithm be optimized?**
+
+Ans: By using an adjacency list and a priority queue.
+
+**Q50. What is the time complexity using an adjacency list and binary heap?**
+
+Ans: O((V + E) log V).
+
+**Q51. What is a priority queue?**
+
+Ans: A data structure that retrieves elements according to their priority.
+
+**Q52. What is a single-source shortest path problem?**
+
+Ans: Finding minimum-cost paths from one source vertex to all reachable vertices.
+
+**Q53. What is an all-pairs shortest path problem?**
+
+Ans: Finding shortest paths between every pair of vertices in a graph.
+
+**Q54. Which algorithm solves the all-pairs shortest path problem?**
+
+Ans: Floyd-Warshall is one common algorithm.
+
+**Q55. What is the difference between BFS and Dijkstra?**
+
+Ans: BFS finds shortest paths by edge count in unweighted graphs, while Dijkstra handles nonnegative weighted graphs.
+
+**Q56. What is the difference between Dijkstra and Bellman-Ford?**
+
+Ans: Dijkstra uses greedy vertex selection, while Bellman-Ford repeatedly relaxes edges and supports negative edge weights.
+
+**Q57. What is the difference between link state and distance vector routing?**
+
+Ans: Link state routing calculates paths from topology information, while distance vector routing uses distance information exchanged between neighbors.
+
+**Q58. What does -1 represent in this implementation?**
+
+Ans: The absence of a direct network link.
+
+**Q59. What are the applications of Dijkstra's algorithm?**
+
+Ans: Network routing, GPS navigation, transportation systems, graph optimization and path planning.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Dijkstra's shortest path algorithm, calculate minimum network routing costs, reconstruct shortest paths and generate a source routing table.
