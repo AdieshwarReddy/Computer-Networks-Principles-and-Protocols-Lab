@@ -1,0 +1,15 @@
+How to compile and execute
+Open your terminal inside the repository.
+cd 06_Sliding_Window_Protocol
+
+
+Compile the program:
+g++ -std=c++17 SlidingWindow.cpp -o SlidingWindow
+
+
+Execute on Linux or macOS:
+./SlidingWindow
+
+
+Execute on Windows PowerShell:
+.\SlidingWindow.exe
