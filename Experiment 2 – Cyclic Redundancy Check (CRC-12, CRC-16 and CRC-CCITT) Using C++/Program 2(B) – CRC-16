@@ -1,0 +1,203 @@
+// Experiment 2(B)
+// Cyclic Redundancy Check - CRC-16
+
+#include <iostream>
+#include <string>
+#include <bitset>
+
+using namespace std;
+
+// CRC-16 generator polynomial:
+// x^16 + x^15 + x^2 + 1
+
+const string GENERATOR = "11000000000000101";
+
+// Convert characters into binary
+string toBinary(const string& data) {
+
+    string binary;
+
+    for (unsigned char ch : data) {
+
+        binary += bitset<8>(ch).to_string();
+    }
+
+    return binary;
+}
+
+// Perform modulo-2 division
+string modulo2Division(
+    string dividend,
+    const string& divisor
+) {
+
+    size_t divisorLength = divisor.length();
+
+    for (size_t i = 0;
+         i + divisorLength <= dividend.length();
+         i++) {
+
+        if (dividend[i] == '1') {
+
+            for (size_t j = 0;
+                 j < divisorLength;
+                 j++) {
+
+                dividend[i + j] =
+                    dividend[i + j] == divisor[j]
+                    ? '0' : '1';
+            }
+        }
+    }
+
+    return dividend.substr(
+        dividend.length() - divisorLength + 1
+    );
+}
+
+// Generate CRC remainder
+string generateCRC(const string& data) {
+
+    size_t degree = GENERATOR.length() - 1;
+
+    string appendedData =
+        data + string(degree, '0');
+
+    return modulo2Division(
+        appendedData,
+        GENERATOR
+    );
+}
+
+// Verify received codeword
+void verifyCodeword(const string& codeword) {
+
+    string remainder = modulo2Division(
+        codeword,
+        GENERATOR
+    );
+
+    cout << "Receiver Remainder: "
+         << remainder << endl;
+
+    if (remainder.find('1') == string::npos) {
+
+        cout << "No error detected.\n";
+
+    } else {
+
+        cout << "Error detected in received data.\n";
+    }
+}
+
+int main() {
+
+    string message;
+
+    cout << "Enter character data: ";
+
+    getline(cin, message);
+
+    if (message.empty()) {
+
+        cout << "Input cannot be empty.\n";
+
+        return 1;
+    }
+
+    string binaryData = toBinary(message);
+
+    string crc = generateCRC(binaryData);
+
+    string codeword = binaryData + crc;
+
+    cout << "\nCRC-16 Error Detection\n";
+
+    cout << "Generator: " << GENERATOR << endl;
+
+    cout << "\nSender Side:\n";
+
+    cout << "Original Data: " << message << endl;
+
+    cout << "Binary Data: " << binaryData << endl;
+
+    cout << "CRC Remainder: " << crc << endl;
+
+    cout << "Transmitted Codeword: "
+         << codeword << endl;
+
+    cout << "\nReceiver Side:\n";
+
+    verifyCodeword(codeword);
+
+    int choice;
+
+    cout << "\nSimulate a bit error? (1-Yes, 0-No): ";
+
+    if (!(cin >> choice)) {
+
+        cout << "Invalid choice.\n";
+
+        return 1;
+    }
+
+    if (choice == 1) {
+
+        long long position;
+
+        cout << "Enter bit position (0 to "
+             << codeword.length() - 1
+             << "): ";
+
+        if (!(cin >> position) ||
+            position < 0 ||
+            static_cast<size_t>(position)
+                >= codeword.length()) {
+
+            cout << "Invalid bit position.\n";
+
+            return 1;
+        }
+
+        codeword[position] =
+            codeword[position] == '0'
+            ? '1' : '0';
+
+        cout << "\nCorrupted Codeword: "
+             << codeword << endl;
+
+        verifyCodeword(codeword);
+
+    } else if (choice != 0) {
+
+        cout << "Invalid choice.\n";
+
+        return 1;
+    }
+
+    return 0;
+}
+
+
+Sample input
+A
+0
+
+
+Expected output
+Enter character data: A
+
+CRC-16 Error Detection
+Generator: 11000000000000101
+
+Sender Side:
+Original Data: A
+Binary Data: 01000001
+CRC Remainder: 0000000110000110
+Transmitted Codeword: 010000010000000110000110
+
+Receiver Side:
+Receiver Remainder: 0000000000000000
+No error detected.
+
+Simulate a bit error? (1-Yes, 0-No): 0
