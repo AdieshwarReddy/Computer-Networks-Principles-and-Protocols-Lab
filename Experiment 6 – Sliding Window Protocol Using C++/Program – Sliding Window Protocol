@@ -1,0 +1,249 @@
+// Experiment 6
+// Data Link Layer Flow Control
+// Using Sliding Window Protocol
+
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+// Display currently outstanding frames
+void displayWindow(
+    int base,
+    int nextFrame
+) {
+
+    cout << "Outstanding Window: [";
+
+    for (int i = base; i < nextFrame; i++) {
+
+        if (i > base) {
+
+            cout << ", ";
+        }
+
+        cout << i;
+    }
+
+    cout << "]\n";
+}
+
+// Sliding Window Protocol simulation
+void slidingWindow(
+    int totalFrames,
+    int windowSize
+) {
+
+    int base = 1;
+
+    int nextFrame = 1;
+
+    int transmitted = 0;
+
+    int acknowledged = 0;
+
+    int maximumOutstanding = 0;
+
+    cout << "\n================================\n";
+
+    cout << " SLIDING WINDOW PROTOCOL\n";
+
+    cout << "================================\n";
+
+    cout << "Total Frames: "
+         << totalFrames << endl;
+
+    cout << "Window Size: "
+         << windowSize << endl;
+
+    cout << "\nStarting Frame Transmission...\n";
+
+    while (base <= totalFrames) {
+
+        // Transmit frames whenever
+        // the sender window has space
+
+        while (
+            nextFrame <= totalFrames &&
+            nextFrame - base < windowSize
+        ) {
+
+            cout << "\nSender: Frame "
+                 << nextFrame
+                 << " transmitted.\n";
+
+            nextFrame++;
+
+            transmitted++;
+
+            maximumOutstanding = max(
+                maximumOutstanding,
+                nextFrame - base
+            );
+
+            displayWindow(
+                base,
+                nextFrame
+            );
+        }
+
+        // Simulate acknowledgment
+        // of the oldest outstanding frame
+
+        cout << "\nReceiver: ACK "
+             << base
+             << " received by sender.\n";
+
+        acknowledged++;
+
+        // Slide the sender window
+        base++;
+
+        cout << "Sender: Window slides forward.\n";
+
+        displayWindow(
+            base,
+            nextFrame
+        );
+    }
+
+    cout << "\n================================\n";
+
+    cout << " TRANSMISSION SUMMARY\n";
+
+    cout << "================================\n";
+
+    cout << "Total Frames: "
+         << totalFrames << endl;
+
+    cout << "Window Size: "
+         << windowSize << endl;
+
+    cout << "Frames Transmitted: "
+         << transmitted << endl;
+
+    cout << "Frames Acknowledged: "
+         << acknowledged << endl;
+
+    cout << "Maximum Outstanding Frames: "
+         << maximumOutstanding << endl;
+
+    cout << "Frames Remaining: "
+         << totalFrames - acknowledged << endl;
+
+    if (acknowledged == totalFrames) {
+
+        cout << "Transmission Status: Successful\n";
+
+    } else {
+
+        cout << "Transmission Status: Incomplete\n";
+    }
+
+    cout << "================================\n";
+}
+
+int main() {
+
+    int totalFrames;
+
+    int windowSize;
+
+    cout << "Enter total number of frames: ";
+
+    if (!(cin >> totalFrames) ||
+        totalFrames <= 0 ||
+        totalFrames > 10000) {
+
+        cout << "Invalid number of frames.\n";
+
+        return 1;
+    }
+
+    cout << "Enter window size: ";
+
+    if (!(cin >> windowSize) ||
+        windowSize <= 0 ||
+        windowSize > 10000) {
+
+        cout << "Invalid window size.\n";
+
+        return 1;
+    }
+
+    slidingWindow(
+        totalFrames,
+        windowSize
+    );
+
+    return 0;
+}
+
+
+
+
+
+
+Sample input
+5
+3
+
+
+ Expected output
+Enter total number of frames: 5
+Enter window size: 3
+
+================================
+ SLIDING WINDOW PROTOCOL
+================================
+Total Frames: 5
+Window Size: 3
+
+Starting Frame Transmission...
+
+Sender: Frame 1 transmitted.
+Outstanding Window: [1]
+
+Sender: Frame 2 transmitted.
+Outstanding Window: [1, 2]
+
+Sender: Frame 3 transmitted.
+Outstanding Window: [1, 2, 3]
+
+Receiver: ACK 1 received by sender.
+Sender: Window slides forward.
+Outstanding Window: [2, 3]
+
+Sender: Frame 4 transmitted.
+Outstanding Window: [2, 3, 4]
+
+Receiver: ACK 2 received by sender.
+Sender: Window slides forward.
+Outstanding Window: [3, 4]
+
+Sender: Frame 5 transmitted.
+Outstanding Window: [3, 4, 5]
+
+Receiver: ACK 3 received by sender.
+Sender: Window slides forward.
+Outstanding Window: [4, 5]
+
+Receiver: ACK 4 received by sender.
+Sender: Window slides forward.
+Outstanding Window: [5]
+
+Receiver: ACK 5 received by sender.
+Sender: Window slides forward.
+Outstanding Window: []
+
+================================
+ TRANSMISSION SUMMARY
+================================
+Total Frames: 5
+Window Size: 3
+Frames Transmitted: 5
+Frames Acknowledged: 5
+Maximum Outstanding Frames: 3
+Frames Remaining: 0
+Transmission Status: Successful
+================================
