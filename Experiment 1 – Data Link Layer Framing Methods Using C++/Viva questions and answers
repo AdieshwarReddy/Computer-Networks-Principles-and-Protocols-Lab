@@ -1,0 +1,241 @@
+## Experiment 1: Data Link Layer Framing
+
+**Q1. What is the Data Link Layer?**
+
+Ans: The second layer of the OSI model responsible for frame-based communication between directly connected devices.
+
+**Q2. What is framing?**
+
+Ans: The process of dividing a continuous data stream into identifiable units called frames.
+
+**Q3. Why is framing required?**
+
+Ans: To identify frame boundaries, organize transmitted data and support link-level communication.
+
+**Q4. What is a frame?**
+
+Ans: A data unit used at the Data Link Layer.
+
+**Q5. What are the main components of a frame?**
+
+Ans: Header, payload and trailer, depending on the protocol.
+
+**Q6. What is a frame header?**
+
+Ans: A portion of the frame containing control information such as addressing and frame identification.
+
+**Q7. What is a payload?**
+
+Ans: The actual data carried within a frame.
+
+**Q8. What is a frame trailer?**
+
+Ans: A portion of a frame that may contain error detection information.
+
+**Q9. What are the main functions of the Data Link Layer?**
+
+Ans: Framing, physical addressing, error detection, flow control and media access control.
+
+**Q10. What are the common framing techniques?**
+
+Ans: Character Count, Character Stuffing, Bit Stuffing and Physical Layer Coding Violations.
+
+**Q11. What is Character Count?**
+
+Ans: A framing technique that uses a count field to indicate the frame length.
+
+**Q12. How does the receiver identify frames in Character Count?**
+
+Ans: By reading the count field and determining the length of the current frame.
+
+**Q13. What is the character count for HELLO in this experiment?**
+
+Ans: Six, including five payload characters and one logical count field.
+
+**Q14. What is the main advantage of Character Count?**
+
+Ans: Simple implementation with low framing overhead.
+
+**Q15. What is the main disadvantage of Character Count?**
+
+Ans: Corruption of the count field may cause loss of frame synchronization.
+
+**Q16. What is frame synchronization?**
+
+Ans: The process of correctly identifying the beginning and ending boundaries of frames.
+
+**Q17. What happens if the count field becomes corrupted?**
+
+Ans: The receiver may incorrectly identify frame boundaries.
+
+**Q18. What is Character Stuffing?**
+
+Ans: A framing technique that inserts escape characters before reserved characters appearing in the payload.
+
+**Q19. What is another name for Character Stuffing?**
+
+Ans: Byte Stuffing.
+
+**Q20. What is a flag character?**
+
+Ans: A reserved character used to identify frame boundaries.
+
+**Q21. What is an escape character?**
+
+Ans: A reserved character indicating that the following character should be interpreted according to the escape rules.
+
+**Q22. Which flag character is used in this experiment?**
+
+Ans: F.
+
+**Q23. Which escape character is used in this experiment?**
+
+Ans: E.
+
+**Q24. Are F and E actual standard protocol flag values?**
+
+Ans: No. They are symbolic characters selected for educational demonstration.
+
+**Q25. Why is an escape character inserted before a flag in the payload?**
+
+Ans: To prevent the receiver from interpreting the payload flag as a frame boundary.
+
+**Q26. Why must an escape character appearing in the payload also be escaped?**
+
+Ans: To distinguish original escape characters from inserted escape characters.
+
+**Q27. What is destuffing?**
+
+Ans: Removing inserted framing information to recover the original data.
+
+**Q28. What is the stuffed frame for ABCD in this experiment?**
+
+Ans: FABCDF.
+
+**Q29. What is the stuffed frame for ABFEC?**
+
+Ans: FABEFEECF.
+
+**Q30. Does Character Stuffing increase frame size?**
+
+Ans: Yes. It adds frame flags and may insert escape characters.
+
+**Q31. What is Bit Stuffing?**
+
+Ans: A framing technique that inserts a zero after five consecutive one bits in the payload.
+
+**Q32. What flag pattern is used in this experiment?**
+
+Ans: 01111110.
+
+**Q33. Why is zero inserted after five consecutive ones?**
+
+Ans: To prevent the payload from accidentally containing the reserved flag pattern.
+
+**Q34. What is the stuffed form of 11111?**
+
+Ans: 111110.
+
+**Q35. What is the stuffed form of 111111?**
+
+Ans: 1111101.
+
+**Q36. What is the stuffed form of 1111?**
+
+Ans: 1111, because five consecutive ones do not occur.
+
+**Q37. What is the stuffed form of 1111111111?**
+
+Ans: 111110111110.
+
+**Q38. What happens when a zero is encountered during Bit Stuffing?**
+
+Ans: The consecutive-one counter is reset.
+
+**Q39. How does Bit Destuffing work?**
+
+Ans: The receiver removes the inserted zero following each sequence of five consecutive ones.
+
+**Q40. Is the inserted zero part of the original payload?**
+
+Ans: No. It is additional framing information.
+
+**Q41. What is the difference between Character Stuffing and Bit Stuffing?**
+
+Ans: Character Stuffing operates on characters or bytes, while Bit Stuffing operates on individual bits.
+
+**Q42. Which framing technique is suitable for bit-oriented protocols?**
+
+Ans: Bit Stuffing.
+
+**Q43. Which framing technique is suitable for byte-oriented protocols?**
+
+Ans: Byte or Character Stuffing.
+
+**Q44. What is HDLC?**
+
+Ans: High-Level Data Link Control, a bit-oriented data link layer protocol.
+
+**Q45. Which stuffing technique is associated with HDLC?**
+
+Ans: Bit Stuffing.
+
+**Q46. What is PPP?**
+
+Ans: Point-to-Point Protocol, used to establish communication over point-to-point links.
+
+**Q47. Does PPP use byte stuffing?**
+
+Ans: Asynchronous HDLC-like PPP framing uses octet stuffing. Other PPP framing modes may use different mechanisms.
+
+**Q48. What is data transparency?**
+
+Ans: The ability to transmit arbitrary payload data without confusing it with reserved control information.
+
+**Q49. How does stuffing provide data transparency?**
+
+Ans: By modifying the representation of reserved patterns during transmission and restoring the original data at the receiver.
+
+**Q50. What is framing overhead?**
+
+Ans: Additional information introduced to identify and manage frames.
+
+**Q51. Does Bit Stuffing always insert additional zeros?**
+
+Ans: No. Additional zeros are inserted only when five consecutive ones occur.
+
+**Q52. What is the maximum number of inserted zeros for n payload bits?**
+
+Ans: Floor(n/5), occurring when all payload bits are ones.
+
+**Q53. What is the worst-case stuffed payload length in Character Stuffing?**
+
+Ans: 2n when every original character requires escaping, excluding boundary flags.
+
+**Q54. What is the worst-case complete frame length in Character Stuffing?**
+
+Ans: 2n + 2 when every payload character requires escaping and two single-character flags are added.
+
+**Q55. What is the time complexity of Character Stuffing?**
+
+Ans: O(n).
+
+**Q56. What is the time complexity of Bit Stuffing?**
+
+Ans: O(n).
+
+**Q57. What is the space complexity of these implementations?**
+
+Ans: O(n), including generated output strings and stored data.
+
+**Q58. Does framing automatically detect every transmission error?**
+
+Ans: No. Separate error detection mechanisms such as CRC are required.
+
+**Q59. What is the difference between framing and error detection?**
+
+Ans: Framing identifies data boundaries, while error detection identifies possible corruption in transmitted data.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Character Count, Character Stuffing and Bit Stuffing and understand frame boundaries, framing overhead, data transparency and payload recovery.
