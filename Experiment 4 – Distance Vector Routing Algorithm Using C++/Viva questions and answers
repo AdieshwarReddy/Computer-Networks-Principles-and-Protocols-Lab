@@ -1,0 +1,241 @@
+## Experiment 4: Distance Vector Routing
+
+**Q1. What is Distance Vector Routing?**
+
+Ans: A dynamic routing technique in which routers exchange distance information with neighboring routers to calculate minimum-cost routes.
+
+**Q2. Which algorithm forms the basis of Distance Vector Routing?**
+
+Ans: The Bellman-Ford algorithm.
+
+**Q3. What is a distance vector?**
+
+Ans: An array containing the currently known minimum routing costs from a router to all destinations.
+
+**Q4. What is a routing table?**
+
+Ans: A data structure containing information required to forward packets toward their destinations.
+
+**Q5. What information does a routing table contain?**
+
+Ans: Destination, next hop, routing metric and potentially the outgoing interface.
+
+**Q6. What is a next hop?**
+
+Ans: The next router to which a packet should be forwarded.
+
+**Q7. What is a routing metric?**
+
+Ans: A numerical value used to compare network routes.
+
+**Q8. Give examples of routing metrics.**
+
+Ans: Hop count, delay, bandwidth and link cost.
+
+**Q9. What is dynamic routing?**
+
+Ans: Routing in which network routes are automatically calculated and updated.
+
+**Q10. What is static routing?**
+
+Ans: Routing in which routes are manually configured.
+
+**Q11. What is the Bellman-Ford equation used in Distance Vector Routing?**
+
+Ans: Dx(y) = min { c(x,v) + Dv(y) } over all directly connected neighbors v.
+
+**Q12. What does Dx(y) represent?**
+
+Ans: The minimum known routing cost from node x to destination y.
+
+**Q13. What does c(x,v) represent?**
+
+Ans: The direct link cost from router x to its neighbor v.
+
+**Q14. What does Dv(y) represent?**
+
+Ans: The distance advertised by neighbor v to destination y.
+
+**Q15. What is the initial distance of a router to itself?**
+
+Ans: Zero.
+
+**Q16. What is the initial distance to an unknown destination?**
+
+Ans: Infinity.
+
+**Q17. What is the initial distance to a directly connected router?**
+
+Ans: The cost of the direct network link.
+
+**Q18. With whom does a router exchange distance vectors?**
+
+Ans: Its directly connected neighboring routers.
+
+**Q19. When is a routing table updated?**
+
+Ans: In this fixed-network implementation, when a smaller routing cost is discovered.
+
+**Q20. What is routing convergence?**
+
+Ans: The condition in which routing information becomes stable.
+
+**Q21. How does this program identify convergence?**
+
+Ans: When an entire update round completes without any changes to routing costs.
+
+**Q22. What is a synchronous routing update?**
+
+Ans: An update in which routers calculate new distances using information from the previous round.
+
+**Q23. Why is the previous distance matrix copied?**
+
+Ans: To prevent newly updated values from affecting other calculations within the same synchronous round.
+
+**Q24. What is edge relaxation?**
+
+Ans: Updating a known distance when a cheaper alternative path is discovered.
+
+**Q25. What is the purpose of the cost matrix?**
+
+Ans: To store the direct communication link costs between network nodes.
+
+**Q26. What is the purpose of the distance matrix?**
+
+Ans: To store the currently known minimum routing costs between all pairs of nodes.
+
+**Q27. What is the purpose of the next-hop matrix?**
+
+Ans: To store the next router selected for reaching each destination.
+
+**Q28. What does -1 represent in the input matrix?**
+
+Ans: The absence of a direct network connection.
+
+**Q29. What does INF represent?**
+
+Ans: An unknown or unreachable destination.
+
+**Q30. What happens if a destination is unreachable?**
+
+Ans: Its routing cost remains infinity.
+
+**Q31. Can this implementation handle disconnected networks?**
+
+Ans: Yes. Unreachable destinations retain infinite routing costs.
+
+**Q32. Can this implementation handle zero-cost links?**
+
+Ans: Yes. Zero-cost links are valid because -1 represents an absent link.
+
+**Q33. Can this implementation handle negative link costs?**
+
+Ans: No. Negative link costs are rejected, except -1 as the absent-link marker.
+
+**Q34. Can the general Bellman-Ford algorithm handle negative edge weights?**
+
+Ans: Yes, provided no reachable negative cycle prevents a finite shortest path.
+
+**Q35. What is a routing loop?**
+
+Ans: A condition in which packets repeatedly circulate among routers without reaching their destination.
+
+**Q36. What is the count-to-infinity problem?**
+
+Ans: A problem in which routers repeatedly increase their routing metrics for an unreachable destination because of outdated or incorrect neighbor information.
+
+**Q37. Why does the count-to-infinity problem occur?**
+
+Ans: Routers may incorrectly assume that neighboring routers still have valid routes after a network failure.
+
+**Q38. What is split horizon?**
+
+Ans: A technique that prevents a router from advertising a learned route back through the interface from which it was learned.
+
+**Q39. What is poison reverse?**
+
+Ans: A technique that advertises a learned route with an infinite metric back toward the neighbor from which it was learned.
+
+**Q40. What is route poisoning?**
+
+Ans: Advertising an unreachable route using an infinite routing metric.
+
+**Q41. What is a triggered update?**
+
+Ans: A routing update sent immediately after a significant routing change.
+
+**Q42. What is a hold-down timer?**
+
+Ans: A mechanism used by some routing implementations to restrict acceptance of certain route updates after a failure.
+
+**Q43. What is RIP?**
+
+Ans: Routing Information Protocol.
+
+**Q44. Which routing technique is used by RIP?**
+
+Ans: Distance Vector Routing.
+
+**Q45. What routing metric is used by RIP?**
+
+Ans: Hop count.
+
+**Q46. What is the maximum usable hop count in RIP?**
+
+Ans: 15.
+
+**Q47. What does hop count 16 represent in RIP?**
+
+Ans: An unreachable destination.
+
+**Q48. What is OSPF?**
+
+Ans: Open Shortest Path First, a link state routing protocol.
+
+**Q49. Which algorithm is used by OSPF?**
+
+Ans: Dijkstra's shortest path algorithm.
+
+**Q50. What is the difference between Distance Vector and Link State Routing?**
+
+Ans: Distance Vector Routing uses neighbor-advertised distances, while Link State Routing calculates routes using network topology information.
+
+**Q51. Which routing approach generally converges faster?**
+
+Ans: Link State Routing generally converges faster, although actual convergence depends on the protocol and network conditions.
+
+**Q52. Does Distance Vector Routing require complete network topology information?**
+
+Ans: No. Routers calculate routes using information received from neighboring routers.
+
+**Q53. What is the time complexity of one update round in this implementation?**
+
+Ans: O(N^3).
+
+**Q54. What is the worst-case time complexity of this complete matrix-based simulation?**
+
+Ans: O(N^4), considering up to O(N) update rounds.
+
+**Q55. What is the space complexity?**
+
+Ans: O(N^2).
+
+**Q56. What are the advantages of Distance Vector Routing?**
+
+Ans: Simple routing logic, distributed computation and automatic discovery of indirect routes.
+
+**Q57. What are its disadvantages?**
+
+Ans: Slow convergence, potential routing loops, count-to-infinity and routing update overhead.
+
+**Q58. Does this program implement the complete RIP protocol?**
+
+Ans: No. It simulates the general distance vector algorithm for a fixed network topology.
+
+**Q59. What happens when multiple equal-cost routes exist?**
+
+Ans: This implementation retains the first minimum-cost route discovered because updates require a strictly smaller cost.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement Distance Vector Routing, calculate minimum routing costs, determine next hops and generate routing tables for every network node.
