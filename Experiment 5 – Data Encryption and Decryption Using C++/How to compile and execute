@@ -1,0 +1,15 @@
+How to compile and execute
+Open the terminal inside your repository.
+cd 05_Data_Encryption_Decryption
+
+
+Compile the program:
+g++ -std=c++17 EncryptionDecryption.cpp -o EncryptionDecryption
+
+
+Execute on Linux or macOS:
+./EncryptionDecryption
+
+
+Execute on Windows PowerShell:
+.\EncryptionDecryption.exe
