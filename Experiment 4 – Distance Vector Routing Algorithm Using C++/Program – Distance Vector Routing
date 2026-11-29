@@ -278,3 +278,95 @@ int main() {
 
     return 0;
 }
+
+
+
+
+Sample input
+4
+0 2 7 -1
+2 0 4 3
+7 4 0 1
+-1 3 1 0
+
+
+5. Expected output
+Enter number of network nodes: 4
+
+Enter the network cost matrix:
+Use -1 for no direct connection.
+Use 0 for diagonal entries.
+
+0 2 7 -1
+2 0 4 3
+7 4 0 1
+-1 3 1 0
+
+Initial Distance Vectors:
+
+    Router         0         1         2         3
+         0         0         2         7       INF
+         1         2         0         4         3
+         2         7         4         0         1
+         3       INF         3         1         0
+
+Update Round 1:
+Router 0 updated destination 2 via router 1 | New Cost: 6
+Router 0 updated destination 3 via router 1 | New Cost: 5
+Router 2 updated destination 0 via router 1 | New Cost: 6
+Router 3 updated destination 0 via router 1 | New Cost: 5
+
+Distance Vectors After Round 1:
+
+    Router         0         1         2         3
+         0         0         2         6         5
+         1         2         0         4         3
+         2         6         4         0         1
+         3         5         3         1         0
+
+Update Round 2:
+No routing updates required.
+
+Distance Vectors After Round 2:
+
+    Router         0         1         2         3
+         0         0         2         6         5
+         1         2         0         4         3
+         2         6         4         0         1
+         3         5         3         1         0
+
+Network converged after 2 update round(s).
+
+Final Routing Tables:
+
+Routing Table for Router 0:
+Destination    Next Hop       Cost
+---------------------------------------------
+0              Local          0
+1              1              2
+2              1              6
+3              1              5
+
+Routing Table for Router 1:
+Destination    Next Hop       Cost
+---------------------------------------------
+0              0              2
+1              Local          0
+2              2              4
+3              3              3
+
+Routing Table for Router 2:
+Destination    Next Hop       Cost
+---------------------------------------------
+0              1              6
+1              1              4
+2              Local          0
+3              3              1
+
+Routing Table for Router 3:
+Destination    Next Hop       Cost
+---------------------------------------------
+0              1              5
+1              1              3
+2              2              1
+3              Local          0
