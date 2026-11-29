@@ -1,0 +1,241 @@
+## Experiment 7: Leaky Bucket Algorithm
+
+**Q1. What is network congestion?**
+
+Ans: Network congestion occurs when network traffic exceeds available processing, buffering or transmission capacity.
+
+**Q2. What causes network congestion?**
+
+Ans: Excessive traffic, limited bandwidth, insufficient buffers, slow network devices and excessive retransmissions.
+
+**Q3. What are the effects of congestion?**
+
+Ans: Packet loss, increased delay, reduced throughput and poor network performance.
+
+**Q4. What is congestion control?**
+
+Ans: A collection of mechanisms used to prevent or reduce excessive traffic within a communication network.
+
+**Q5. What is traffic shaping?**
+
+Ans: A technique that regulates the rate and timing of network traffic.
+
+**Q6. What are two common traffic regulation algorithms?**
+
+Ans: Leaky Bucket and Token Bucket algorithms.
+
+**Q7. What is the Leaky Bucket Algorithm?**
+
+Ans: A traffic shaping algorithm that regulates incoming traffic using a finite-capacity buffer and a controlled output rate.
+
+**Q8. Why is it called the Leaky Bucket Algorithm?**
+
+Ans: Its behavior resembles a bucket that receives water at varying rates but releases water through a small hole at a controlled rate.
+
+**Q9. What does the bucket represent?**
+
+Ans: A finite-capacity network buffer or queue.
+
+**Q10. What does the hole in the bucket represent?**
+
+Ans: The controlled rate at which buffered data is transmitted.
+
+**Q11. What is bucket capacity?**
+
+Ans: The maximum amount of data that can be stored in the bucket.
+
+**Q12. What is output rate?**
+
+Ans: The maximum amount of data transmitted during a given time interval.
+
+**Q13. What is incoming traffic?**
+
+Ans: Data arriving at a network device or traffic buffer.
+
+**Q14. What is buffer occupancy?**
+
+Ans: The amount of data currently stored in the buffer.
+
+**Q15. What is buffer overflow?**
+
+Ans: A condition in which incoming data exceeds available buffer capacity.
+
+**Q16. What happens when the bucket becomes full?**
+
+Ans: Additional incoming data exceeding available capacity is discarded in this implementation.
+
+**Q17. What happens when the bucket is empty?**
+
+Ans: No data is transmitted until additional traffic arrives.
+
+**Q18. Does the Leaky Bucket Algorithm always transmit at the configured rate?**
+
+Ans: No. It transmits at that rate only when sufficient buffered data is available.
+
+**Q19. What is a traffic burst?**
+
+Ans: A sudden increase in incoming network traffic during a short period.
+
+**Q20. How does Leaky Bucket handle bursty traffic?**
+
+Ans: It buffers incoming traffic within available capacity and releases it at a controlled rate.
+
+**Q21. How is available bucket space calculated?**
+
+Ans: Bucket capacity minus current bucket occupancy.
+
+**Q22. How is accepted data calculated?**
+
+Ans: The minimum of incoming data and available bucket space.
+
+**Q23. How is dropped data calculated?**
+
+Ans: Incoming data minus accepted data.
+
+**Q24. How is transmitted data calculated?**
+
+Ans: The minimum of current buffered data after arrivals and the configured output rate.
+
+**Q25. How is remaining bucket occupancy calculated?**
+
+Ans: Bucket occupancy after accepting incoming data minus transmitted data.
+
+**Q26. What is the purpose of the min() function?**
+
+Ans: To ensure accepted data does not exceed available capacity and transmitted data does not exceed the configured rate.
+
+**Q27. If capacity is 10 and occupancy is 6, what is the available space?**
+
+Ans: Four units.
+
+**Q28. If available space is 4 and incoming data is 9, how much data is dropped?**
+
+Ans: Five units.
+
+**Q29. If bucket occupancy is 8 and output rate is 3, how much data remains after transmission?**
+
+Ans: Five units.
+
+**Q30. If bucket occupancy is 2 and output rate is 5, how much data is transmitted?**
+
+Ans: Two units.
+
+**Q31. Can bucket occupancy exceed its capacity in this program?**
+
+Ans: No. Accepted data is restricted to available bucket space.
+
+**Q32. Why is remaining buffered data drained after the final arrival interval?**
+
+Ans: To demonstrate eventual transmission of all accepted data.
+
+**Q33. What is data conservation in this simulation?**
+
+Ans: Total incoming data equals total dropped data plus transmitted data plus current bucket occupancy.
+
+**Q34. What is the data conservation equation after the bucket is drained?**
+
+Ans: Total incoming data equals total dropped data plus total transmitted data.
+
+**Q35. How is data drop percentage calculated?**
+
+Ans: Total dropped data divided by total incoming data, multiplied by 100.
+
+**Q36. How is successful transmission percentage calculated?**
+
+Ans: Total transmitted data divided by total incoming data, multiplied by 100.
+
+**Q37. What happens when total incoming data is zero?**
+
+Ans: No data is transmitted or dropped, and percentage calculations are reported as not applicable.
+
+**Q38. What is the Token Bucket Algorithm?**
+
+Ans: A traffic regulation algorithm that accumulates tokens at a configured rate and consumes tokens when data is transmitted.
+
+**Q39. What is a token?**
+
+Ans: A unit of permission to transmit a specified amount of data.
+
+**Q40. Can the Token Bucket Algorithm allow bursty transmission?**
+
+Ans: Yes, when sufficient tokens have accumulated.
+
+**Q41. What is the main difference between Leaky Bucket and Token Bucket?**
+
+Ans: Leaky Bucket smooths outgoing traffic, while Token Bucket permits bounded bursts using accumulated tokens.
+
+**Q42. Which algorithm accumulates unused transmission permission?**
+
+Ans: Token Bucket.
+
+**Q43. Which algorithm is more flexible for bursty traffic?**
+
+Ans: Token Bucket is generally more flexible.
+
+**Q44. What is bandwidth?**
+
+Ans: The data transmission capacity of a communication link, commonly measured in bits per second.
+
+**Q45. What is throughput?**
+
+Ans: The actual rate at which data is successfully transferred.
+
+**Q46. What is latency?**
+
+Ans: The delay experienced by data during communication.
+
+**Q47. What is jitter?**
+
+Ans: Variation in packet delay.
+
+**Q48. What is packet loss?**
+
+Ans: A condition in which transmitted or queued packets are discarded or fail to reach their destination.
+
+**Q49. What is Quality of Service?**
+
+Ans: Mechanisms used to manage network resources and traffic behavior according to communication requirements.
+
+**Q50. What are important QoS parameters?**
+
+Ans: Bandwidth, delay, jitter, throughput and packet loss.
+
+**Q51. What is the difference between traffic shaping and traffic policing?**
+
+Ans: Traffic shaping generally buffers and delays traffic to regulate its rate, while policing may drop or mark traffic that exceeds configured limits.
+
+**Q52. What is the difference between flow control and congestion control?**
+
+Ans: Flow control protects the receiver from excessive traffic, while congestion control protects network resources from overload.
+
+**Q53. Which algorithm was implemented in Experiment 6?**
+
+Ans: Sliding Window Protocol for data link layer flow control.
+
+**Q54. What is the time complexity of processing one traffic interval?**
+
+Ans: O(1).
+
+**Q55. What is the time complexity of processing N incoming intervals?**
+
+Ans: O(N), excluding additional intervals required to drain the remaining bucket.
+
+**Q56. What is the worst-case total time complexity?**
+
+Ans: O(N + ceil(B/R)), where B is bucket capacity and R is the output rate.
+
+**Q57. What is the space complexity of this implementation?**
+
+Ans: O(1) auxiliary working space for the algorithm and O(N) total input storage for the traffic vector.
+
+**Q58. What are the advantages of the Leaky Bucket Algorithm?**
+
+Ans: Simple implementation, controlled output rate, bounded buffer occupancy and smoothing of bursty traffic.
+
+**Q59. What are the disadvantages of the Leaky Bucket Algorithm?**
+
+Ans: Possible data loss, buffering delay, inflexible output rate and lack of accumulated transmission credit.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement the Leaky Bucket Algorithm and understand traffic shaping, controlled transmission, buffer overflow, data dropping and congestion management.
