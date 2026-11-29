@@ -1,0 +1,280 @@
+// Experiment 4
+// Distance Vector Routing Algorithm
+
+#include <iostream>
+#include <vector>
+#include <iomanip>
+#include <limits>
+
+using namespace std;
+
+const long long INF =
+    numeric_limits<long long>::max() / 4;
+
+// Display the distance matrix
+void displayDistanceMatrix(
+    const vector<vector<long long>>& distance
+) {
+
+    int nodes = distance.size();
+
+    cout << setw(10) << "Router";
+
+    for (int i = 0; i < nodes; i++) {
+
+        cout << setw(10) << i;
+    }
+
+    cout << endl;
+
+    for (int i = 0; i < nodes; i++) {
+
+        cout << setw(10) << i;
+
+        for (int j = 0; j < nodes; j++) {
+
+            if (distance[i][j] == INF) {
+
+                cout << setw(10) << "INF";
+
+            } else {
+
+                cout << setw(10)
+                     << distance[i][j];
+            }
+        }
+
+        cout << endl;
+    }
+}
+
+// Display routing tables for all routers
+void displayRoutingTables(
+    const vector<vector<long long>>& distance,
+    const vector<vector<int>>& nextHop
+) {
+
+    int nodes = distance.size();
+
+    cout << "\nFinal Routing Tables:\n";
+
+    for (int i = 0; i < nodes; i++) {
+
+        cout << "\nRouting Table for Router "
+             << i << ":\n";
+
+        cout << left
+             << setw(15) << "Destination"
+             << setw(15) << "Next Hop"
+             << setw(15) << "Cost"
+             << endl;
+
+        cout << string(45, '-') << endl;
+
+        for (int j = 0; j < nodes; j++) {
+
+            cout << setw(15) << j;
+
+            if (distance[i][j] == INF) {
+
+                cout << setw(15) << "-"
+                     << setw(15) << "INF"
+                     << endl;
+
+            } else if (i == j) {
+
+                cout << setw(15) << "Local"
+                     << setw(15) << 0
+                     << endl;
+
+            } else {
+
+                cout << setw(15) << nextHop[i][j]
+                     << setw(15) << distance[i][j]
+                     << endl;
+            }
+        }
+    }
+}
+
+// Distance Vector Routing Algorithm
+void distanceVectorRouting(
+    const vector<vector<long long>>& cost
+) {
+
+    int nodes = cost.size();
+
+    vector<vector<long long>> distance(
+        nodes,
+        vector<long long>(nodes, INF)
+    );
+
+    vector<vector<int>> nextHop(
+        nodes,
+        vector<int>(nodes, -1)
+    );
+
+    // Initialize routing information
+    for (int i = 0; i < nodes; i++) {
+
+        for (int j = 0; j < nodes; j++) {
+
+            if (i == j) {
+
+                distance[i][j] = 0;
+
+                nextHop[i][j] = i;
+
+            } else if (cost[i][j] != -1) {
+
+                distance[i][j] = cost[i][j];
+
+                nextHop[i][j] = j;
+            }
+        }
+    }
+
+    cout << "\nInitial Distance Vectors:\n\n";
+
+    displayDistanceMatrix(distance);
+
+    bool changed;
+
+    int iteration = 0;
+
+    do {
+
+        changed = false;
+
+        iteration++;
+
+        // Snapshot of previous routing information
+        vector<vector<long long>> previousDistance =
+            distance;
+
+        cout << "\nUpdate Round "
+             << iteration << ":\n";
+
+        // Examine every router
+        for (int i = 0; i < nodes; i++) {
+
+            // Examine every destination
+            for (int j = 0; j < nodes; j++) {
+
+                if (i == j) {
+
+                    continue;
+                }
+
+                // Examine directly connected neighbors
+                for (int k = 0; k < nodes; k++) {
+
+                    if (k == i ||
+                        cost[i][k] == -1 ||
+                        previousDistance[k][j] == INF) {
+
+                        continue;
+                    }
+
+                    long long newCost =
+                        cost[i][k]
+                        + previousDistance[k][j];
+
+                    // Update if a better route exists
+                    if (newCost < distance[i][j]) {
+
+                        cout << "Router " << i
+                             << " updated destination "
+                             << j
+                             << " via router " << k
+                             << " | New Cost: "
+                             << newCost
+                             << endl;
+
+                        distance[i][j] = newCost;
+
+                        nextHop[i][j] = k;
+
+                        changed = true;
+                    }
+                }
+            }
+        }
+
+        if (!changed) {
+
+            cout << "No routing updates required.\n";
+        }
+
+        cout << "\nDistance Vectors After Round "
+             << iteration << ":\n\n";
+
+        displayDistanceMatrix(distance);
+
+    } while (changed);
+
+    cout << "\nNetwork converged after "
+         << iteration
+         << " update round(s).\n";
+
+    displayRoutingTables(distance, nextHop);
+}
+
+int main() {
+
+    int nodes;
+
+    cout << "Enter number of network nodes: ";
+
+    if (!(cin >> nodes) ||
+        nodes <= 0 ||
+        nodes > 100) {
+
+        cout << "Invalid number of nodes.\n";
+
+        return 1;
+    }
+
+    vector<vector<long long>> cost(
+        nodes,
+        vector<long long>(nodes)
+    );
+
+    cout << "\nEnter the network cost matrix:\n";
+
+    cout << "Use -1 for no direct connection.\n";
+
+    cout << "Use 0 for diagonal entries.\n";
+
+    for (int i = 0; i < nodes; i++) {
+
+        for (int j = 0; j < nodes; j++) {
+
+            if (!(cin >> cost[i][j])) {
+
+                cout << "Invalid matrix input.\n";
+
+                return 1;
+            }
+
+            if (cost[i][j] < -1 ||
+                cost[i][j] > 1000000000000LL) {
+
+                cout << "Invalid link cost.\n";
+
+                return 1;
+            }
+
+            if (i == j && cost[i][j] != 0) {
+
+                cout << "Diagonal entries must be zero.\n";
+
+                return 1;
+            }
+        }
+    }
+
+    distanceVectorRouting(cost);
+
+    return 0;
+}
