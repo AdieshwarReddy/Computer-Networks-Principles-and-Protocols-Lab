@@ -1,0 +1,148 @@
+// Experiment 1(A)
+// Data Link Layer Framing - Character Count
+
+#include <iostream>
+#include <string>
+#include <vector>
+#include <limits>
+
+using namespace std;
+
+struct Frame {
+
+    size_t count;
+
+    string data;
+};
+
+// Generate a frame
+Frame createFrame(const string& data) {
+
+    Frame frame;
+
+    // Include one logical count field
+    frame.count = data.length() + 1;
+
+    frame.data = data;
+
+    return frame;
+}
+
+// Display transmitted frames
+void displayFrames(const vector<Frame>& frames) {
+
+    cout << "\nTransmitted Frames:\n";
+
+    for (const Frame& frame : frames) {
+
+        cout << "[" << frame.count << "]"
+             << frame.data << " ";
+    }
+
+    cout << endl;
+}
+
+// Recover original data
+void receiveFrames(const vector<Frame>& frames) {
+
+    cout << "\nReceiver Side:\n";
+
+    for (size_t i = 0; i < frames.size(); i++) {
+
+        const Frame& frame = frames[i];
+
+        // Validate frame count
+        if (frame.count == 0 ||
+            frame.count - 1 != frame.data.length()) {
+
+            cout << "Frame " << i + 1
+                 << ": Invalid character count\n";
+
+            continue;
+        }
+
+        string recoveredData =
+            frame.data.substr(0, frame.count - 1);
+
+        cout << "Frame " << i + 1
+             << ": " << recoveredData << endl;
+    }
+}
+
+int main() {
+
+    int numberOfFrames;
+
+    cout << "Enter number of frames: ";
+
+    if (!(cin >> numberOfFrames) ||
+        numberOfFrames <= 0) {
+
+        cout << "Invalid number of frames.\n";
+
+        return 1;
+    }
+
+    cin.ignore(
+        numeric_limits<streamsize>::max(),
+        '\n'
+    );
+
+    vector<Frame> frames;
+
+    for (int i = 0; i < numberOfFrames; i++) {
+
+        string data;
+
+        cout << "Enter data for frame "
+             << i + 1 << ": ";
+
+        getline(cin, data);
+
+        frames.push_back(createFrame(data));
+    }
+
+    cout << "\nSender Side:\n";
+
+    for (size_t i = 0; i < frames.size(); i++) {
+
+        cout << "Frame " << i + 1
+             << " | Data: " << frames[i].data
+             << " | Count: " << frames[i].count
+             << endl;
+    }
+
+    displayFrames(frames);
+
+    receiveFrames(frames);
+
+    return 0;
+}
+
+
+
+Sample input
+3
+HELLO
+WORLD
+NETWORK
+
+
+Expected output
+Enter number of frames: 3
+Enter data for frame 1: HELLO
+Enter data for frame 2: WORLD
+Enter data for frame 3: NETWORK
+
+Sender Side:
+Frame 1 | Data: HELLO | Count: 6
+Frame 2 | Data: WORLD | Count: 6
+Frame 3 | Data: NETWORK | Count: 8
+
+Transmitted Frames:
+[6]HELLO [6]WORLD [8]NETWORK
+
+Receiver Side:
+Frame 1: HELLO
+Frame 2: WORLD
+Frame 3: NETWORK
