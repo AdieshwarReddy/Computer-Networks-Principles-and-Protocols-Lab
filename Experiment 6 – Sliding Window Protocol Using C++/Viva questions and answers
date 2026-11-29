@@ -1,0 +1,241 @@
+## Experiment 6: Sliding Window Protocol
+
+**Q1. What is the Data Link Layer?**
+
+Ans: The second layer of the OSI model, responsible for transferring frames between directly connected network devices.
+
+**Q2. What are the functions of the Data Link Layer?**
+
+Ans: Framing, physical addressing, flow control, error control and media access control.
+
+**Q3. What is flow control?**
+
+Ans: A mechanism that regulates data transmission to prevent a fast sender from overwhelming a slow receiver.
+
+**Q4. Why is flow control necessary?**
+
+Ans: To prevent receiver buffer overflow and regulate the amount of outstanding data.
+
+**Q5. What are the main flow control techniques?**
+
+Ans: Stop-and-Wait and Sliding Window.
+
+**Q6. What is the Stop-and-Wait Protocol?**
+
+Ans: A protocol in which the sender transmits one frame and waits for its acknowledgment before transmitting the next frame.
+
+**Q7. What is the Sliding Window Protocol?**
+
+Ans: A protocol that permits multiple frames to be transmitted before their acknowledgments are received.
+
+**Q8. What is a frame?**
+
+Ans: A unit of data transmitted at the Data Link Layer.
+
+**Q9. What is an acknowledgment?**
+
+Ans: A control message indicating successful reception of one or more frames.
+
+**Q10. What does ACK stand for?**
+
+Ans: Acknowledgment.
+
+**Q11. What does NAK stand for?**
+
+Ans: Negative Acknowledgment.
+
+**Q12. What is a negative acknowledgment?**
+
+Ans: A message indicating that a frame was not received correctly or requires retransmission.
+
+**Q13. What is a sequence number?**
+
+Ans: A numerical identifier assigned to a frame to help track transmission and reception.
+
+**Q14. What is a sender window?**
+
+Ans: The range of frames that the sender is currently permitted to transmit.
+
+**Q15. What is a receiver window?**
+
+Ans: The range of frame sequence numbers that the receiver is prepared to accept.
+
+**Q16. What is window size?**
+
+Ans: The maximum number of outstanding unacknowledged frames permitted by the sender window in this model.
+
+**Q17. What is an outstanding frame?**
+
+Ans: A frame that has been transmitted but has not yet been acknowledged.
+
+**Q18. What is pipelining?**
+
+Ans: Transmitting multiple frames without waiting for an acknowledgment after each individual frame.
+
+**Q19. What is the purpose of pipelining?**
+
+Ans: To improve channel utilization and communication throughput.
+
+**Q20. What happens when an acknowledgment is received?**
+
+Ans: The sender can advance its window when the oldest outstanding frame or frames are acknowledged.
+
+**Q21. What happens when the sender window is full?**
+
+Ans: The sender must wait for acknowledgment information that creates additional window space.
+
+**Q22. What does the base variable represent?**
+
+Ans: The sequence number of the oldest unacknowledged frame.
+
+**Q23. What does the nextFrame variable represent?**
+
+Ans: The sequence number of the next frame that has not yet been transmitted.
+
+**Q24. What condition permits transmission of another frame?**
+
+Ans: nextFrame - base must be less than the window size, and another frame must remain available.
+
+**Q25. What happens when the window size is one?**
+
+Ans: The protocol demonstrates Stop-and-Wait flow control behavior.
+
+**Q26. What happens when the window size exceeds the total number of frames?**
+
+Ans: Only the available frames are transmitted.
+
+**Q27. What is ARQ?**
+
+Ans: Automatic Repeat Request, an error control mechanism using acknowledgments, timers and retransmissions.
+
+**Q28. What are the main ARQ protocols?**
+
+Ans: Stop-and-Wait ARQ, Go-Back-N ARQ and Selective Repeat ARQ.
+
+**Q29. What is Go-Back-N ARQ?**
+
+Ans: A sliding window error control protocol in which a lost frame and subsequent outstanding frames are retransmitted when required.
+
+**Q30. What is Selective Repeat ARQ?**
+
+Ans: A sliding window error control protocol that retransmits only frames requiring retransmission.
+
+**Q31. What is the typical receiver window size in Go-Back-N?**
+
+Ans: One frame.
+
+**Q32. Can Selective Repeat accept out-of-order frames?**
+
+Ans: Yes. It can buffer correctly received out-of-order frames within its receiver window.
+
+**Q33. Which protocol requires more receiver buffering?**
+
+Ans: Selective Repeat ARQ.
+
+**Q34. Which protocol generally avoids unnecessary retransmissions more effectively?**
+
+Ans: Selective Repeat ARQ.
+
+**Q35. What is a cumulative acknowledgment?**
+
+Ans: An acknowledgment that confirms reception of multiple frames up to a specified sequence position.
+
+**Q36. What is a timeout?**
+
+Ans: The expiration of a waiting period for an expected acknowledgment.
+
+**Q37. What is retransmission?**
+
+Ans: Sending a frame again when reliable delivery requires it.
+
+**Q38. What is the sequence number space for m bits?**
+
+Ans: 2^m.
+
+**Q39. What is the maximum sender window size in standard Go-Back-N?**
+
+Ans: 2^m - 1.
+
+**Q40. What is the maximum window size in standard Selective Repeat with equal sender and receiver windows?**
+
+Ans: 2^(m - 1).
+
+**Q41. If the sequence number field contains three bits, how many sequence numbers are available?**
+
+Ans: Eight sequence numbers, ranging from 0 to 7.
+
+**Q42. What is the maximum Go-Back-N sender window size for three-bit sequence numbers?**
+
+Ans: Seven frames.
+
+**Q43. What is the maximum Selective Repeat window size for three-bit sequence numbers?**
+
+Ans: Four frames.
+
+**Q44. What is transmission time?**
+
+Ans: The time required to place all bits of a frame onto a communication link.
+
+**Q45. What is the formula for transmission time?**
+
+Ans: Frame size in bits divided by transmission rate in bits per second.
+
+**Q46. What is propagation time?**
+
+Ans: The time required for a signal to travel from the sender to the receiver.
+
+**Q47. What is the formula for propagation time?**
+
+Ans: Distance divided by signal propagation speed.
+
+**Q48. What is channel utilization?**
+
+Ans: The fraction of available communication capacity or time used for useful transmission.
+
+**Q49. What is the ideal Stop-and-Wait efficiency formula?**
+
+Ans: 1 / (1 + 2a), where a is the ratio of propagation time to transmission time.
+
+**Q50. What is the ideal Sliding Window efficiency formula?**
+
+Ans: min(1, W / (1 + 2a)), under simplified error-free conditions.
+
+**Q51. Why is Sliding Window generally more efficient than Stop-and-Wait?**
+
+Ans: It permits multiple outstanding frames, reducing idle waiting time.
+
+**Q52. What is the difference between flow control and error control?**
+
+Ans: Flow control regulates transmission rate, while error control detects and handles transmission errors.
+
+**Q53. What is the difference between flow control and congestion control?**
+
+Ans: Flow control prevents receiver overload, while congestion control prevents excessive traffic from overloading the network.
+
+**Q54. Does TCP use a sliding window mechanism?**
+
+Ans: Yes. TCP uses byte-oriented sliding windows for flow control and reliable transmission.
+
+**Q55. What is HDLC?**
+
+Ans: High-Level Data Link Control, a bit-oriented Data Link Layer protocol.
+
+**Q56. What is the time complexity of the core simulation?**
+
+Ans: O(N), where N is the total number of frames.
+
+**Q57. What is the auxiliary working space complexity of this simulation?**
+
+Ans: O(1), because it uses counters rather than storing actual frames.
+
+**Q58. What is the complexity of displaying the outstanding window throughout the simulation?**
+
+Ans: O(N * min(N, W)), where W is the configured window size.
+
+**Q59. Does this program implement complete Go-Back-N or Selective Repeat ARQ?**
+
+Ans: No. It demonstrates basic sliding window flow control assuming reliable, in-order delivery and acknowledgment reception.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To implement and understand data link layer flow control using the Sliding Window Protocol, including pipelined frame transmission, acknowledgments and sender window movement.
