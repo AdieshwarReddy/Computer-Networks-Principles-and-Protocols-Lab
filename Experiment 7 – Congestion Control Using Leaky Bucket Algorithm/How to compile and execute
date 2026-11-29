@@ -1,0 +1,15 @@
+How to compile and execute
+Open the terminal inside your repository.
+cd 07_Leaky_Bucket_Algorithm
+
+
+Compile the program:
+g++ -std=c++17 LeakyBucket.cpp -o LeakyBucket
+
+
+Execute on Linux or macOS:
+./LeakyBucket
+
+
+Execute on Windows PowerShell:
+.\LeakyBucket.exe
