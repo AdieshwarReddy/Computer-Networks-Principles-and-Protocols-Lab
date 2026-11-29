@@ -1,0 +1,217 @@
+// Experiment 1(C)
+// Data Link Layer Framing - Bit Stuffing
+
+#include <iostream>
+#include <string>
+#include <stdexcept>
+
+using namespace std;
+
+const string FLAG = "01111110";
+
+// Validate binary data
+bool isBinary(const string& data) {
+
+    for (char bit : data) {
+
+        if (bit != '0' && bit != '1') {
+
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Perform bit stuffing
+string bitStuffing(const string& data) {
+
+    string stuffed;
+
+    int count = 0;
+
+    for (char bit : data) {
+
+        stuffed += bit;
+
+        if (bit == '1') {
+
+            count++;
+
+            // Insert zero after five consecutive ones
+            if (count == 5) {
+
+                stuffed += '0';
+
+                count = 0;
+            }
+
+        } else {
+
+            count = 0;
+        }
+    }
+
+    return stuffed;
+}
+
+// Perform bit destuffing
+string bitDestuffing(const string& stuffed) {
+
+    string original;
+
+    int count = 0;
+
+    for (size_t i = 0; i < stuffed.length(); i++) {
+
+        char bit = stuffed[i];
+
+        if (bit != '0' && bit != '1') {
+
+            throw invalid_argument("Invalid binary data.");
+        }
+
+        original += bit;
+
+        if (bit == '1') {
+
+            count++;
+
+            if (count == 5) {
+
+                // Validate the stuffed zero
+                if (i + 1 >= stuffed.length() ||
+                    stuffed[i + 1] != '0') {
+
+                    throw invalid_argument(
+                        "Invalid stuffed bit sequence."
+                    );
+                }
+
+                // Skip the inserted zero
+                i++;
+
+                count = 0;
+            }
+
+        } else {
+
+            count = 0;
+        }
+    }
+
+    return original;
+}
+
+// Generate complete frame
+string createFrame(const string& data) {
+
+    return FLAG + bitStuffing(data) + FLAG;
+}
+
+// Recover data from complete frame
+string receiveFrame(const string& frame) {
+
+    size_t flagLength = FLAG.length();
+
+    if (frame.length() < 2 * flagLength ||
+        frame.substr(0, flagLength) != FLAG ||
+        frame.substr(frame.length() - flagLength) != FLAG) {
+
+        throw invalid_argument("Invalid frame boundaries.");
+    }
+
+    string payload = frame.substr(
+        flagLength,
+        frame.length() - 2 * flagLength
+    );
+
+    return bitDestuffing(payload);
+}
+
+int main() {
+
+    string data;
+
+    cout << "Enter binary data: ";
+
+    getline(cin, data);
+
+    if (!isBinary(data)) {
+
+        cout << "Invalid input. Enter only 0s and 1s.\n";
+
+        return 1;
+    }
+
+    string stuffedData = bitStuffing(data);
+
+    string frame = createFrame(data);
+
+    cout << "\nSender Side:\n";
+
+    cout << "Original Data: " << data << endl;
+
+    cout << "Flag Pattern: " << FLAG << endl;
+
+    cout << "Stuffed Data: " << stuffedData << endl;
+
+    cout << "Transmitted Frame: " << frame << endl;
+
+    cout << "Original Length: " << data.length() << endl;
+
+    cout << "Stuffed Data Length: "
+         << stuffedData.length() << endl;
+
+    cout << "Inserted Zero Bits: "
+         << stuffedData.length() - data.length()
+         << endl;
+
+    try {
+
+        string recoveredData = receiveFrame(frame);
+
+        cout << "\nReceiver Side:\n";
+
+        cout << "Destuffed Data: "
+             << recoveredData << endl;
+
+        if (data == recoveredData) {
+
+            cout << "Data recovered successfully.\n";
+
+        } else {
+
+            cout << "Data recovery failed.\n";
+        }
+
+    } catch (const exception& error) {
+
+        cout << "Error: " << error.what() << endl;
+
+        return 1;
+    }
+
+    return 0;
+}
+
+
+Sample input
+111111
+
+
+Expected output
+Enter binary data: 111111
+
+Sender Side:
+Original Data: 111111
+Flag Pattern: 01111110
+Stuffed Data: 1111101
+Transmitted Frame: 01111110111110101111110
+Original Length: 6
+Stuffed Data Length: 7
+Inserted Zero Bits: 1
+
+Receiver Side:
+Destuffed Data: 111111
+Data recovered successfully.
