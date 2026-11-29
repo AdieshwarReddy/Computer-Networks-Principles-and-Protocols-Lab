@@ -1,0 +1,241 @@
+## Experiment 5: Data Encryption and Decryption
+
+**Q1. What is cryptography?**
+
+Ans: Cryptography is the study and application of mathematical techniques used to protect information and communication.
+
+**Q2. What is encryption?**
+
+Ans: Encryption is the process of transforming plaintext into ciphertext using an encryption algorithm and a key.
+
+**Q3. What is decryption?**
+
+Ans: Decryption is the process of recovering plaintext from ciphertext using the appropriate key.
+
+**Q4. What is plaintext?**
+
+Ans: The original readable information before encryption.
+
+**Q5. What is ciphertext?**
+
+Ans: The transformed information produced by an encryption algorithm.
+
+**Q6. What is a cryptographic key?**
+
+Ans: A value used by a cryptographic algorithm to control its operation.
+
+**Q7. What is a cipher?**
+
+Ans: An algorithm used to perform encryption and decryption.
+
+**Q8. What is cryptanalysis?**
+
+Ans: The study of methods for analyzing and breaking cryptographic systems.
+
+**Q9. What is network security?**
+
+Ans: The protection of network resources and communication against unauthorized access, modification, disclosure and disruption.
+
+**Q10. What are the three components of the CIA triad?**
+
+Ans: Confidentiality, Integrity and Availability.
+
+**Q11. What is confidentiality?**
+
+Ans: Ensuring that information is accessible only to authorized entities.
+
+**Q12. What is integrity?**
+
+Ans: Protecting information against unauthorized or unintended modification.
+
+**Q13. What is availability?**
+
+Ans: Ensuring that authorized users can access systems and information when required.
+
+**Q14. What is authentication?**
+
+Ans: The process of verifying an entity's identity or the authenticity of information.
+
+**Q15. What is symmetric encryption?**
+
+Ans: Encryption in which communicating parties use a shared secret key.
+
+**Q16. Give examples of symmetric encryption algorithms.**
+
+Ans: AES and ChaCha20. DES is a historical example that is no longer secure.
+
+**Q17. What is asymmetric cryptography?**
+
+Ans: Cryptography that uses mathematically related public and private keys.
+
+**Q18. Give an example of an asymmetric encryption algorithm.**
+
+Ans: RSA encryption.
+
+**Q19. What is a public key?**
+
+Ans: A cryptographic key that can be distributed publicly.
+
+**Q20. What is a private key?**
+
+Ans: A cryptographic key that must be kept secret by its owner.
+
+**Q21. What is the difference between symmetric and asymmetric encryption?**
+
+Ans: Symmetric encryption uses a shared secret key, whereas asymmetric encryption uses a public-private key pair.
+
+**Q22. Which type of encryption is generally faster?**
+
+Ans: Symmetric encryption.
+
+**Q23. What is the Caesar Cipher?**
+
+Ans: A classical substitution cipher that shifts each alphabetic character by a fixed number of positions.
+
+**Q24. Who is the Caesar Cipher named after?**
+
+Ans: Julius Caesar.
+
+**Q25. What type of cipher is the Caesar Cipher?**
+
+Ans: A monoalphabetic substitution cipher.
+
+**Q26. What is a substitution cipher?**
+
+Ans: A cipher that replaces plaintext symbols with other symbols according to a defined mapping.
+
+**Q27. What is the encryption formula for the Caesar Cipher?**
+
+Ans: E(x) = (x + k) mod 26.
+
+**Q28. What is the decryption formula for the Caesar Cipher?**
+
+Ans: D(y) = (y - k + 26) mod 26, where k is normalized to the range 0-25.
+
+**Q29. Why is modulo 26 used?**
+
+Ans: Because the English alphabet contains 26 letters.
+
+**Q30. What is alphabet wraparound?**
+
+Ans: Returning to the beginning of the alphabet when a shift exceeds its final letter.
+
+**Q31. What is the ciphertext of HELLO using key 3?**
+
+Ans: KHOOR.
+
+**Q32. What is the plaintext of KHOOR using key 3?**
+
+Ans: HELLO.
+
+**Q33. What happens when Z is encrypted using key 3?**
+
+Ans: It becomes C.
+
+**Q34. What happens when A is decrypted using key 3?**
+
+Ans: It becomes X.
+
+**Q35. What happens when the shift key is zero?**
+
+Ans: The plaintext remains unchanged.
+
+**Q36. What happens when the shift key is 26?**
+
+Ans: The plaintext remains unchanged because 26 represents a complete alphabet rotation.
+
+**Q37. What is key normalization?**
+
+Ans: Converting a shift key into an equivalent value within the range 0-25.
+
+**Q38. What is the normalized value of key 29?**
+
+Ans: 3.
+
+**Q39. What is the normalized value of key -3?**
+
+Ans: 23.
+
+**Q40. How many possible shift values exist in the Caesar Cipher?**
+
+Ans: 26, including the identity shift of zero.
+
+**Q41. Is the Caesar Cipher secure?**
+
+Ans: No. Its small key space and predictable substitution make it extremely easy to break.
+
+**Q42. What is a brute-force attack?**
+
+Ans: An attack that attempts possible keys until a valid result is identified.
+
+**Q43. What is frequency analysis?**
+
+Ans: A cryptanalysis technique that examines the frequency of symbols to infer plaintext patterns.
+
+**Q44. Why is the Caesar Cipher vulnerable to frequency analysis?**
+
+Ans: It preserves the frequency distribution of letters under a fixed substitution.
+
+**Q45. What is ROT13?**
+
+Ans: A Caesar Cipher variant that shifts letters by 13 positions.
+
+**Q46. Why does applying ROT13 twice recover the original message?**
+
+Ans: Two shifts of 13 positions produce a complete rotation of 26 letters.
+
+**Q47. What is AES?**
+
+Ans: Advanced Encryption Standard, a modern symmetric block cipher.
+
+**Q48. What key sizes are supported by AES?**
+
+Ans: 128, 192 and 256 bits.
+
+**Q49. What is RSA?**
+
+Ans: A public-key cryptographic algorithm named after Rivest, Shamir and Adleman.
+
+**Q50. What is cryptographic hashing?**
+
+Ans: Transforming input data into a fixed-length digest using a cryptographic hash function.
+
+**Q51. Is hashing reversible?**
+
+Ans: Cryptographic hashing is not designed to be reversible.
+
+**Q52. What is the difference between encryption and hashing?**
+
+Ans: Encryption is reversible with the appropriate key, while cryptographic hashing is designed to produce a one-way digest.
+
+**Q53. Is Base64 encryption?**
+
+Ans: No. Base64 is an encoding technique that does not provide confidentiality.
+
+**Q54. What is the time complexity of Caesar Cipher encryption?**
+
+Ans: O(N), where N is the length of the message.
+
+**Q55. What is the time complexity of Caesar Cipher decryption?**
+
+Ans: O(N).
+
+**Q56. What is the auxiliary space complexity of this implementation?**
+
+Ans: O(N), because new strings are constructed for the transformed messages.
+
+**Q57. Why are uppercase and lowercase letters handled separately?**
+
+Ans: To preserve the original letter case during encryption and decryption.
+
+**Q58. What happens to numbers, spaces and punctuation in this program?**
+
+Ans: They are preserved without modification.
+
+**Q59. Where is modern cryptography used?**
+
+Ans: HTTPS, online banking, secure messaging, VPNs, digital signatures, file encryption and cloud security.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To understand basic cryptography and implement reversible data encryption and decryption using the Caesar Cipher algorithm.
