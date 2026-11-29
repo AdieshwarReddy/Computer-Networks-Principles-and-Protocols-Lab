@@ -1,0 +1,394 @@
+// Experiment 3
+// Dijkstra's Shortest Path Routing Algorithm
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <iomanip>
+#include <limits>
+
+using namespace std;
+
+const long long INF =
+    numeric_limits<long long>::max() / 4;
+
+// Find the unvisited vertex
+// with the minimum distance
+int findMinimumVertex(
+    const vector<long long>& distance,
+    const vector<bool>& visited
+) {
+
+    long long minimum = INF;
+
+    int vertex = -1;
+
+    for (int i = 0; i < (int)distance.size(); i++) {
+
+        if (!visited[i] && distance[i] < minimum) {
+
+            minimum = distance[i];
+
+            vertex = i;
+        }
+    }
+
+    return vertex;
+}
+
+// Reconstruct the shortest path
+vector<int> getPath(
+    int destination,
+    const vector<int>& parent
+) {
+
+    vector<int> path;
+
+    int current = destination;
+
+    while (current != -1) {
+
+        path.push_back(current);
+
+        current = parent[current];
+    }
+
+    reverse(path.begin(), path.end());
+
+    return path;
+}
+
+// Display a shortest path
+void printPath(const vector<int>& path) {
+
+    for (size_t i = 0; i < path.size(); i++) {
+
+        if (i > 0) {
+
+            cout << " -> ";
+        }
+
+        cout << path[i];
+    }
+}
+
+// Display the routing table
+void displayRoutingTable(
+    int source,
+    const vector<long long>& distance,
+    const vector<int>& parent
+) {
+
+    cout << "\nRouting Table for Source Node "
+         << source << ":\n\n";
+
+    cout << left
+         << setw(15) << "Destination"
+         << setw(15) << "Next Hop"
+         << setw(15) << "Cost"
+         << "Shortest Path\n";
+
+    cout << string(70, '-') << endl;
+
+    for (int i = 0; i < (int)distance.size(); i++) {
+
+        cout << setw(15) << i;
+
+        if (distance[i] == INF) {
+
+            cout << setw(15) << "-"
+                 << setw(15) << "INF"
+                 << "Unreachable\n";
+
+            continue;
+        }
+
+        vector<int> path = getPath(i, parent);
+
+        if (i == source) {
+
+            cout << setw(15) << "Local";
+
+        } else {
+
+            cout << setw(15) << path[1];
+        }
+
+        cout << setw(15) << distance[i];
+
+        printPath(path);
+
+        cout << endl;
+    }
+}
+
+// Display current distance array
+void displayDistances(
+    const vector<long long>& distance
+) {
+
+    cout << "Distances: [";
+
+    for (size_t i = 0; i < distance.size(); i++) {
+
+        if (i > 0) {
+
+            cout << ", ";
+        }
+
+        if (distance[i] == INF) {
+
+            cout << "INF";
+
+        } else {
+
+            cout << distance[i];
+        }
+    }
+
+    cout << "]\n";
+}
+
+// Dijkstra's algorithm
+void dijkstra(
+    const vector<vector<long long>>& graph,
+    int source
+) {
+
+    int vertices = graph.size();
+
+    vector<long long> distance(vertices, INF);
+
+    vector<bool> visited(vertices, false);
+
+    vector<int> parent(vertices, -1);
+
+    distance[source] = 0;
+
+    cout << "\nInitial State:\n";
+
+    displayDistances(distance);
+
+    for (int iteration = 0;
+         iteration < vertices;
+         iteration++) {
+
+        int u = findMinimumVertex(
+            distance,
+            visited
+        );
+
+        // No reachable unvisited node remains
+        if (u == -1) {
+
+            break;
+        }
+
+        visited[u] = true;
+
+        cout << "\nIteration "
+             << iteration + 1 << ":\n";
+
+        cout << "Selected Node: "
+             << u << endl;
+
+        // Relax adjacent edges
+        for (int v = 0; v < vertices; v++) {
+
+            if (!visited[v] &&
+                graph[u][v] >= 0 &&
+                distance[u] < INF - graph[u][v]) {
+
+                long long newDistance =
+                    distance[u] + graph[u][v];
+
+                if (newDistance < distance[v]) {
+
+                    distance[v] = newDistance;
+
+                    parent[v] = u;
+
+                    cout << "Updated Node "
+                         << v
+                         << " | Distance: "
+                         << distance[v]
+                         << " | Parent: "
+                         << u << endl;
+                }
+            }
+        }
+
+        displayDistances(distance);
+    }
+
+    displayRoutingTable(
+        source,
+        distance,
+        parent
+    );
+}
+
+int main() {
+
+    int vertices;
+
+    cout << "Enter number of network nodes: ";
+
+    if (!(cin >> vertices) ||
+        vertices <= 0 ||
+        vertices > 1000) {
+
+        cout << "Invalid number of nodes.\n";
+
+        return 1;
+    }
+
+    vector<vector<long long>> graph(
+        vertices,
+        vector<long long>(vertices)
+    );
+
+    cout << "\nEnter the adjacency matrix:\n";
+
+    cout << "Use -1 for no direct connection.\n";
+
+    cout << "Use 0 for diagonal entries.\n";
+
+    for (int i = 0; i < vertices; i++) {
+
+        for (int j = 0; j < vertices; j++) {
+
+            if (!(cin >> graph[i][j])) {
+
+                cout << "Invalid matrix input.\n";
+
+                return 1;
+            }
+
+            if (graph[i][j] < -1 ||
+                graph[i][j] > 1000000000000LL) {
+
+                cout << "Invalid edge weight.\n";
+
+                return 1;
+            }
+
+            if (i == j && graph[i][j] != 0) {
+
+                cout << "Diagonal entries must be zero.\n";
+
+                return 1;
+            }
+        }
+    }
+
+    int source;
+
+    cout << "\nEnter source node (0 to "
+         << vertices - 1 << "): ";
+
+    if (!(cin >> source) ||
+        source < 0 ||
+        source >= vertices) {
+
+        cout << "Invalid source node.\n";
+
+        return 1;
+    }
+
+    cout << "\nNetwork Cost Matrix:\n\n";
+
+    for (int i = 0; i < vertices; i++) {
+
+        for (int j = 0; j < vertices; j++) {
+
+            if (graph[i][j] == -1) {
+
+                cout << setw(8) << "INF";
+
+            } else {
+
+                cout << setw(8) << graph[i][j];
+            }
+        }
+
+        cout << endl;
+    }
+
+    dijkstra(graph, source);
+
+    return 0;
+}
+
+
+
+Sample input
+5
+0 4 1 -1 -1
+4 0 2 1 -1
+1 2 0 -1 5
+-1 1 -1 0 3
+-1 -1 5 3 0
+0
+
+
+ Expected output
+Enter number of network nodes: 5
+
+Enter the adjacency matrix:
+Use -1 for no direct connection.
+Use 0 for diagonal entries.
+
+0 4 1 -1 -1
+4 0 2 1 -1
+1 2 0 -1 5
+-1 1 -1 0 3
+-1 -1 5 3 0
+
+Enter source node (0 to 4): 0
+
+Network Cost Matrix:
+
+       0       4       1     INF     INF
+       4       0       2       1     INF
+       1       2       0     INF       5
+     INF       1     INF       0       3
+     INF     INF       5       3       0
+
+Initial State:
+Distances: [0, INF, INF, INF, INF]
+
+Iteration 1:
+Selected Node: 0
+Updated Node 1 | Distance: 4 | Parent: 0
+Updated Node 2 | Distance: 1 | Parent: 0
+Distances: [0, 4, 1, INF, INF]
+
+Iteration 2:
+Selected Node: 2
+Updated Node 1 | Distance: 3 | Parent: 2
+Updated Node 4 | Distance: 6 | Parent: 2
+Distances: [0, 3, 1, INF, 6]
+
+Iteration 3:
+Selected Node: 1
+Updated Node 3 | Distance: 4 | Parent: 1
+Distances: [0, 3, 1, 4, 6]
+
+Iteration 4:
+Selected Node: 3
+Distances: [0, 3, 1, 4, 6]
+
+Iteration 5:
+Selected Node: 4
+Distances: [0, 3, 1, 4, 6]
+
+Routing Table for Source Node 0:
+
+Destination    Next Hop       Cost           Shortest Path
+----------------------------------------------------------------------
+0              Local          0              0
+1              2              3              0 -> 2 -> 1
+2              2              1              0 -> 2
+3              2              4              0 -> 2 -> 1 -> 3
+4              2              6              0 -> 2 -> 4
